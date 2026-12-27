@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLARIS 458 | Interactive 3D Scroll Showroom</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="stage3d" aria-label="Interactive 3D Solaris 458 showroom"></canvas>
+
+  <header class="nav">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SOLARIS 458</span>
+      <span class="brand-tag">Interactive 3D Studio Showroom</span>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="orbitBtn" aria-pressed="false">Free 360° orbit</button>
+      <button type="button" class="nav-btn" id="explodeBtn" aria-pressed="false">Explode chassis</button>
+      <button type="button" class="nav-btn" id="xrayBtn" aria-pressed="false">X-ray shell</button>
+      <button type="button" class="nav-btn" id="windBtn" aria-pressed="false">Wind tunnel</button>
+    </div>
+  </header>
+
+  <aside class="rail" aria-label="Scroll chapters">
+    <button type="button" class="rail-dot active" data-chapter="0" title="01 Studio Reveal"><span>01</span></button>
+    <button type="button" class="rail-dot" data-chapter="1" title="02 Forged Wheels & Brakes"><span>02</span></button>
+    <button type="button" class="rail-dot" data-chapter="2" title="03 Exploded Chassis"><span>03</span></button>
+    <button type="button" class="rail-dot" data-chapter="3" title="04 X-Ray Architecture"><span>04</span></button>
+    <button type="button" class="rail-dot" data-chapter="4" title="05 Wind Tunnel & Finish"><span>05</span></button>
+  </aside>
+
+  <main class="scroll-story" id="scrollStory">
+    <!-- Chapter 1: Hero Studio Reveal -->
+    <section class="chapter chapter-hero" data-index="0">
+      <div class="hero-backdrop-word" aria-hidden="true">SOLARIS 458</div>
+      <div class="chapter-card">
+        <div class="eyebrow">01 / Studio prototype · PMREM PBR + WebGL</div>
+        <h1>Sculpted Italian bodywork, lit in real time</h1>
+        <p class="lead">Scroll to glide around the high-poly 458 Italia chassis under overhead studio lightbars, zoom into the spinning forged wheels, lift the outer bodywork in exploded view, and run live wind-tunnel airflow.</p>
+        <div class="spec-strip">
+          <div><span class="spec-num">2.9 s</span><span class="spec-lbl">0 to 100 km/h</span></div>
+          <div><span class="spec-num">9,000 rpm</span><span class="spec-lbl">Redline</span></div>
+          <div><span class="spec-num">325 km/h</span><span class="spec-lbl">Top speed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Forged Alloy & Carbon Ceramic Brakes -->
+    <section class="chapter chapter-right" data-index="1">
+      <div class="chapter-card">
+        <div class="eyebrow">02 / Unsprung precision</div>
+        <h2>20-inch forged alloys &amp; ceramic rotors</h2>
+        <p>Camera drops flush to the front fender intake and five-spoke forged wheel assembly as the tires spin up on the studio dynamometer, highlighting the ventilated rotors and painted calipers.</p>
+        <div class="mini-specs">
+          <span>398 mm front ceramics</span>
+          <span>100 to 0 km/h in 32.5 m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Exploded Bodywork & Leather Cabin -->
+    <section class="chapter chapter-left" data-index="2">
+      <div class="chapter-card">
+        <div class="eyebrow">03 / Engineering exploded view</div>
+        <h2>Outer aluminum shell lifted cleanly from the tub</h2>
+        <p>The sculpted outer shell elevates smoothly above the chassis, exposing the hand-stitched leather cockpit, carbon trim, twin-wishbone hubs, and underfloor structural pack underneath.</p>
+        <div class="mini-specs">
+          <span>Dry weight 1,380 kg</span>
+          <span>42 / 58 weight balance</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: X-Ray Shell & Hybrid Pack -->
+    <section class="chapter chapter-right" data-index="3">
+      <div class="hero-backdrop-word subtle" aria-hidden="true">ARCHITECTURE</div>
+      <div class="chapter-card">
+        <div class="eyebrow">04 / Translucent X-ray mode</div>
+        <h2>Clearcoat shell dissolves to reveal the core</h2>
+        <p>Switch the clearcoat skin into an optical glass X-ray while the glowing structural battery floor and cabin architecture stay sharp inside the silhouette.</p>
+        <div class="mini-specs">
+          <span>Real-time PMREM reflections</span>
+          <span>Draco compressed 1.6 MB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Motion Instead of Chrome + Paint Configurator -->
+    <section class="chapter chapter-left" data-index="4">
+      <div class="chapter-card">
+        <div class="eyebrow">05 / Motion instead of chrome</div>
+        <h2>Live wind-tunnel presence &amp; finish studio</h2>
+        <p>3,600 pointer-reactive slipstream particles trace airflow over the low nose, raked windshield, and rear diffuser. Pick a metallic clearcoat below or toggle Free 360° orbit to inspect every curve.</p>
+        <div class="swatches" id="paintSwatches" role="group" aria-label="Exterior paint finish">
+          <button type="button" class="swatch active" data-color="#f0b818" data-name="Giallo Modena" style="--sw:#f0b818" aria-label="Giallo Modena"></button>
+          <button type="button" class="swatch" data-color="#c4161c" data-name="Rosso Corsa" style="--sw:#c4161c" aria-label="Rosso Corsa"></button>
+          <button type="button" class="swatch" data-color="#e4e1d8" data-name="Bianco Avus" style="--sw:#e4e1d8" aria-label="Bianco Avus"></button>
+          <button type="button" class="swatch" data-color="#1c2028" data-name="Nero Daytona" style="--sw:#1c2028" aria-label="Nero Daytona"></button>
+          <button type="button" class="swatch" data-color="#19523c" data-name="Verde British" style="--sw:#19523c" aria-label="Verde British"></button>
+        </div>
+        <div class="swatch-readout" id="paintReadout">Finish: Giallo Modena · Metallic clearcoat</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <span class="scroll-cue" id="scrollCue">Scroll to explore · 0%</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="engine-meta">Ferrari 458 GLB (MIT) · PMREM Studio · 60 fps</span>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
